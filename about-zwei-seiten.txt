@@ -1,0 +1,65 @@
+About me auf zwei Seiten aufteilen – Abschnitte zum Einsetzen
+(Deine eigenen Änderungen in index.html bleiben so erhalten.)
+
+=== 1. index.html: About me, Seite 1 kürzen ===
+In <section id="about"> alles LÖSCHEN ab der Zeile
+    <!-- 2. Bild in der Mitte, darunter breite Textfläche -->
+bis einschließlich dem </ul> der Liste class="ab-cards".
+Übrig bleiben: Seitenzahl, Titel "About Me" und der Block class="ab-top" (Bild + Text).
+
+=== 2. index.html: neue Seite direkt NACH dem </section> von About me einfügen ===
+  <!-- About me, Seite 2: großes Textfeld in der Mitte, darunter zwei Kärtchen (weitere Portfolios) -->
+  <section id="about-more">
+    <span class="meta">Page 04</span>
+    <div class="panel wide big">
+      <p>Neben meiner Leidenschaft für kreatives Gestalten gibt es noch mehr von mir zu entdecken. Hier findest du meine zwei weiteren Portfolios.</p>
+    </div>
+    <!-- Bei href den Link zum Portfolio eintragen -->
+    <ul class="ab-cards two-cards">
+      <li><a href="#" target="_blank" rel="noopener"><div class="stack"><div class="card"><p class="note">Portfolio 1</p></div></div><div class="ph" role="img" aria-label="Platz für ein Bild"></div></a></li>
+      <li><a href="#" target="_blank" rel="noopener"><div class="stack"><div class="card"><p class="note">Portfolio 2</p></div></div><div class="ph" role="img" aria-label="Platz für ein Bild"></div></a></li>
+    </ul>
+  </section>
+
+Bei href="#" trägst du die Links zu deinen zwei Portfolios ein.
+Eigenes Bild statt Platzhalter: <div class="ph" ...></div> ersetzen durch
+    <div class="ph"><img src="assets/DEIN-BILD.webp" alt="kurze Beschreibung" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></div>
+
+=== 3. Seitenzahlen anpassen (class="meta") ===
+index.html:  Tools & Skills  Page 04 -> Page 05
+             Selected Works  Page 05 -> Page 06
+             Contact         Page 09 -> Page 10
+pandao.html  Page 06 -> Page 07
+sparr-buddy.html  Page 07 -> Page 08
+culture-in-motion.html  Page 08 -> Page 09
+
+Overview (class="pg"):
+    About me        Page 03 – 05
+    Selected Works  Page 06 – 09
+    Contact Me      Page 10
+
+=== 4. css/style.css: ganz unten anhängen ===
+/* About me Seite 2: großes Textfeld mittig, darunter zwei Kärtchen mittig */
+#about{align-content:center}
+#about-more{justify-items:center;align-content:center;gap:56px}
+.panel.big{width:min(100%,900px);min-height:220px;display:grid;place-items:center;text-align:center}
+.panel.big p{font:400 clamp(22px,2.6vw,32px)/1.4 var(--serif);margin:0;max-width:34ch}
+.ab-cards.two-cards{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;width:100%}
+.ab-cards a{display:grid;justify-items:center;gap:36px;width:100%;text-decoration:none;color:inherit;transition:transform .15s}
+.ab-cards a:hover{transform:scale(1.03)}
+@media(max-width:800px){.ab-cards.two-cards{grid-template-columns:minmax(0,340px)}}
+@media(prefers-reduced-motion:reduce){.ab-cards a:hover{transform:none}}
+/* Seite 2 passt auf einen Bildschirm */
+#about-more{gap:36px}
+.panel.big{min-height:150px}
+.two-cards a{gap:22px}
+.two-cards .stack{width:min(100%,120px)}
+.two-cards .ph{width:min(100%,260px)}
+
+=== 5. JavaScript ===
+Damit "About me" im Menü auch auf der neuen Seite ausgestreckt bleibt:
+js/main.js und ts/main.ts aus der ZIP übernehmen (die hast du nicht verändert).
+Oder in js/main.js diese Stelle suchen:
+    setOn('#' + (id === 'skills' ? 'about' : id));
+und ersetzen durch:
+    setOn('#' + (id === 'skills' || id === 'about-more' ? 'about' : id));
