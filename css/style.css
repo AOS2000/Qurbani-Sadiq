@@ -1,0 +1,378 @@
+/* ===== Farben und Schriften (aus der Figma-Vorlage + Vorgaben) ===== */
+:root{
+  --ink:#D0E1F9;      /* Textfarbe */
+  --orange:#FF8000;   /* Akzent + Rahmen aktive Option */
+  --hover:#002941;    /* Hover Menü + Logo */
+  --tab:#5f7bab;      /* Hintergrund der Titel-Tabs (heller gemacht) */
+  /* Helligkeit: diese drei Werte steuern, wie hell die Seite wirkt */
+  --veil:rgba(255,255,255,.10);   /* heller Schleier über dem Hintergrundbild (vorher dunkel) */
+  --head-bg:rgba(52,80,136,.90);  /* Menüleiste, ca. 40 % heller als vorher */
+  --pill:rgba(20,52,96,.30);
+  --head:'Cinzel',serif;
+  /* "Code Saver" (Dharma Type) ist eine Kaufschrift. Ist sie eingebunden, wird sie genutzt, sonst IBM Plex Mono. */
+  --body:'Code Saver','IBM Plex Mono',ui-monospace,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;min-width:0}
+/* Jede Seite füllt genau einen Bildschirm und rastet beim Scrollen/Swipen ein */
+html{--hh:64px;scroll-behavior:smooth;scroll-padding-top:var(--hh);scroll-snap-type:y proximity}
+@media(min-height:600px) and (min-width:700px){html{scroll-snap-type:y mandatory}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--body);overflow-x:clip;
+  text-shadow:0 1px 2px rgba(10,30,60,.45);  /* hält die helle Schrift auf dem helleren Hintergrund lesbar */
+  background:#5a729c;
+}
+/* Hintergrund: Mikes Bild, fest hinter allen Seiten. Es bleibt stehen, die Inhalte laufen darüber, dadurch wirkt er endlos.
+   Leichte Abdunkelung, damit die helle Schrift gut lesbar bleibt. */
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(var(--veil),var(--veil)),url("../assets/hintergrund.webp") center/cover no-repeat}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* ===== Kopfzeile ===== */
+header{position:sticky;top:0;z-index:5;background:var(--head-bg);backdrop-filter:blur(6px);border-bottom:1px solid rgba(208,225,249,.12)}
+.bar{max-width:1400px;margin:auto;padding:8px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--orange);padding:4px 12px 4px 4px;border-radius:999px;transition:background .15s}
+.logo img{width:44px;height:auto}
+nav{display:flex;flex-wrap:wrap;gap:2px}
+nav a,.pills a{text-decoration:none;border:2px solid transparent;border-radius:999px;transition:background .15s}
+nav a{padding:8px 11px;min-height:44px;display:inline-flex;align-items:center;font-size:14px;white-space:nowrap}
+/* Hover: Dunkelblau #002941, nur beim Hover (Menü, Logo, Übersicht) */
+nav a:hover,.logo:hover,.pills a:hover,.work:hover .pill,.cta:hover{background:var(--hover)}
+/* Angeklickte Option: oranger Rahmen rund um den Text */
+nav a.on,.pills a.on{border-color:var(--orange)}
+a:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
+
+/* ===== Abschnitte im Stil der Folien ===== */
+main{max-width:1240px;margin:auto;padding:0 20px}
+section{min-height:calc(100vh - var(--hh));min-height:calc(100svh - var(--hh));scroll-snap-align:start;scroll-snap-stop:always;padding:64px 0 40px;display:grid;align-content:center;gap:40px;position:relative}
+footer{scroll-snap-align:end}
+.tab{justify-self:start;background:var(--tab);color:var(--orange);font:400 clamp(28px,4.5vw,45px)/1.15 var(--body);padding:4px 18px 6px;border-radius:15px;margin:0}
+.meta{position:absolute;top:20px;right:0;background:var(--tab);color:var(--orange);font-size:15px;padding:1px 8px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:48px;align-items:center}
+
+/* Start */
+#start .two{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+#start h1{font:400 clamp(48px,8vw,96px)/1.15 var(--body);color:var(--orange);margin:0}
+#start .kicker{color:var(--orange);margin:0 0 16px}
+.photo{object-position:50% 58%;justify-self:center;width:min(100%,380px);height:auto;max-height:calc(100svh - var(--hh) - 120px);aspect-ratio:255/382;object-fit:cover;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.cta{display:inline-flex;align-items:center;gap:14px;margin-top:28px;text-decoration:none;color:var(--orange);background:var(--tab);padding:4px 16px;min-height:44px;border-radius:4px;font-size:20px}
+.cta span{color:var(--ink);font-size:32px;line-height:1}
+
+/* Übersicht (Content & Overview) */
+/* Overview: alle Optionen gleich breit und gleich hoch, sauber untereinander */
+.pills{display:grid;gap:16px;width:min(100%,520px);padding:0;margin:0;list-style:none}
+.pills a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:8px 28px;background:var(--pill);font-size:clamp(20px,2.6vw,28px)}
+.pills a::after{content:"→";color:var(--orange)}
+
+/* About me */
+.portrait{width:min(100%,300px);aspect-ratio:3/4;background:#c4c4c4;display:grid;place-items:center;color:#4d648d;font-size:14px;justify-self:center}
+.note{font-size:14px;opacity:.65}
+
+/* Selected Works */
+.works{display:grid;gap:28px}
+.work{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:28px;align-items:center;text-decoration:none}
+.work img{width:180px;aspect-ratio:257/144;object-fit:contain;border-radius:20px}
+.work .pill{background:var(--pill);border-radius:40px;padding:18px 28px;font-size:20px;border:2px solid transparent;transition:background .15s}
+.work .pill b{color:var(--orange);font-weight:500}
+
+/* Projekte: jedes Projekt hat einen eigenen Hintergrund (--pbg), über den endlosen Hintergrund gelegt */
+/* Projekt-Hintergrund geht über die ganze Bildschirmbreite */
+.proj{border-image:var(--pbg) fill 0/0/0 100vw}
+.proj h3,.proj .h3{font:900 clamp(24px,3.4vw,34px)/1.2 var(--head);margin:0 0 16px;color:var(--ink)}
+.proj p{margin:0;max-width:56ch}
+.shot{border-radius:32px;width:100%;height:auto;max-height:calc(100svh - var(--hh) - 220px);object-fit:contain;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.p-pandao{--pbg:linear-gradient(160deg,rgba(15,70,72,.45),rgba(15,70,72,0) 70%)}
+.p-sparr-buddy{--pbg:linear-gradient(160deg,rgba(255,128,0,.16),rgba(0,0,0,.25) 75%)}
+.p-culture-in-motion{--pbg:linear-gradient(160deg,rgba(150,80,220,.30),rgba(255,140,120,.10) 80%)}
+
+footer{max-width:1240px;margin:auto;padding:28px 20px 40px;font-size:14px;color:var(--orange)}
+@media(max-width:600px){.meta{display:none}.work{grid-template-columns:110px minmax(0,1fr);gap:16px}.work img{width:110px}}
+
+/* Buttons unter jedem Projekt */
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+.pager a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border-radius:999px;background:var(--pill);text-decoration:none;border:2px solid transparent;transition:background .15s}
+.pager a:hover{background:var(--hover)}
+.pager b{color:var(--orange);font-weight:500;margin-left:.4em}
+
+/* Tools & Skills (About me): Icons von Simple Icons, einfarbig im Portfolio-Stil */
+.tools{display:grid;gap:16px}
+.tools-h{font:400 22px var(--body);color:var(--orange);margin:0}
+.toolrow{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:18px}
+.toolrow li{display:grid;justify-items:center;gap:8px;font-size:14px;width:84px;text-align:center}
+.ico{display:grid;place-items:center;width:72px;height:72px;border-radius:20px;background:var(--pill);border:2px solid rgba(208,225,249,.12);transition:background .15s}
+.ico svg{width:34px;height:34px;fill:var(--ink);transition:fill .15s}
+.toolrow li:hover .ico{background:var(--hover)}
+.toolrow li:hover svg{fill:var(--orange)}
+@media(max-width:600px){.toolrow{gap:10px}.toolrow li{width:64px;font-size:12px}.ico{width:56px;height:56px;border-radius:16px}.ico svg{width:26px;height:26px}}
+
+/* Contact Me: nur ein großer Button, beim Klick erscheinen E-Mail und LinkedIn */
+.cbox{display:grid;justify-items:center;gap:28px}
+.cbtn{font:400 clamp(36px,7vw,80px)/1.1 var(--body);color:var(--orange);background:var(--tab);border:3px solid transparent;border-radius:28px;padding:16px 44px;cursor:pointer;transition:background .15s}
+.cbtn:hover{background:var(--hover)}
+.cbtn[aria-expanded="true"]{border-color:var(--orange)}
+.cbtn:focus-visible{outline:2px solid var(--orange);outline-offset:4px}
+.copts{list-style:none;margin:0;padding:0;display:grid;gap:14px;width:min(100%,520px)}
+.copts a{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;min-height:56px;padding:10px 26px;border-radius:999px;background:var(--pill);text-decoration:none;font-size:18px;overflow-wrap:anywhere;border:2px solid transparent;transition:background .15s}
+.copts a:hover{background:var(--hover)}
+.copts span{color:var(--orange);min-width:5.5em}
+
+/* Intro: Logo kurz groß in der Mitte, danach fliegt es ins Menü (Steuerung in ts/main.ts) */
+.intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;
+  animation:intro-safety 0s 4s forwards}
+.intro-bg{position:absolute;inset:0;background:linear-gradient(var(--veil),var(--veil)),url("../assets/hintergrund.webp") center/cover no-repeat,#5a729c}
+/* Sicherheit: .intro verschwindet spätestens nach 4 s, falls JS fehlt */
+.intro img{position:relative;width:min(42vw,200px);height:auto;animation:intro-pop .5s cubic-bezier(.2,.8,.2,1.2) both;transform-origin:center}
+.intro.done{display:none}
+html.intro-on #hlogo{opacity:0}
+@keyframes intro-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes intro-safety{to{visibility:hidden;opacity:0}}
+@media(prefers-reduced-motion:reduce){.intro{display:none}html.intro-on #hlogo{opacity:1}}
+
+/* Schmale Bildschirme: Menü bleibt eine Zeile und lässt sich seitlich wischen, statt mehrere Zeilen zu belegen */
+@media(max-width:900px){
+  .bar{padding:6px 12px;gap:4px}
+  nav{flex-wrap:nowrap;overflow-x:auto;width:100%;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  nav::-webkit-scrollbar{display:none}
+  nav a{flex:none}
+}
+
+/* Optionen werden beim Hover etwas größer */
+nav a,.pills a,.work .pill,.pager a,.cta,.copts a,.cbtn,.ico{transition:background .15s,transform .15s}
+nav a:hover,.cta:hover,.pager a:hover,.cbtn:hover{transform:scale(1.12)}
+.pills a:hover,.copts a:hover{transform:scale(1.05)}
+.work:hover .pill{transform:scale(1.03)}
+.toolrow li:hover .ico{transform:scale(1.12)}
+@media(prefers-reduced-motion:reduce){nav a:hover,.cta:hover,.pager a:hover,.cbtn:hover,.pills a:hover,.copts a:hover,.work:hover .pill,.toolrow li:hover .ico{transform:none}}
+
+/* Projektseiten: eigene Seite, normal scrollbar */
+html.sub{scroll-snap-type:none}
+.sub section.proj{min-height:0;scroll-snap-align:none;scroll-snap-stop:normal;padding:56px 0 64px;align-content:start;gap:32px}
+.sub .proj .two{grid-template-columns:minmax(0,1fr);gap:28px}
+.sub .proj p{max-width:68ch;font-size:18px}
+.sub .shot{max-height:none;width:100%;border-radius:32px}
+
+/* Tools & Skills hat jetzt eine eigene Folie: Icons größer */
+#skills .toolrow{gap:28px;max-width:980px}
+#skills .toolrow li{width:120px;font-size:16px}
+#skills .ico{width:110px;height:110px;border-radius:28px}
+#skills .ico svg{width:52px;height:52px}
+@media(max-width:600px){#skills .toolrow li{width:84px;font-size:13px}#skills .ico{width:72px;height:72px}#skills .ico svg{width:34px;height:34px}}
+
+/* ===== Menü nach Mikes Skizze: eine Leiste über die ganze Breite, mit Abstand zum Rand, rund an den Enden ===== */
+header{background:transparent;border-bottom:0;backdrop-filter:none;padding:12px 16px 0}
+.bar{max-width:none;width:100%;margin:0;background:var(--head-bg);border-radius:999px;padding:4px 18px 4px 6px;
+  flex-wrap:nowrap;backdrop-filter:blur(6px);box-shadow:0 6px 20px rgba(10,30,60,.18)}
+nav{flex:1;justify-content:space-between;max-width:900px;margin-left:auto;position:relative}
+/* Gewählte Option ausgestreckt ("S t a r t") und orange */
+nav a{letter-spacing:0;transition:background .15s,transform .15s,letter-spacing .25s,padding .25s}
+nav a.on{letter-spacing:.35em;padding-left:22px;padding-right:22px;color:var(--orange)}
+@media(max-width:900px){header{padding:8px 8px 0}.bar{border-radius:26px;flex-wrap:wrap;padding:4px 10px 4px 6px}nav{max-width:none;margin:0}}
+
+/* Seitenzahl unten in der Mitte */
+.meta{top:auto;bottom:14px;left:50%;right:auto;transform:translateX(-50%)}
+
+/* ================================================================
+   Schönere Fassung (v2): gleiche Farben, nur feiner gestaltet
+   ================================================================ */
+/* Karten und Pills: leichter Glas-Look mit feinem hellen Rand */
+.pills a,.work .pill,.ico,.copts a{border:1px solid rgba(208,225,249,.16);backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px rgba(10,30,60,.12)}
+nav a.on,.pills a.on{border-width:2px}
+.tab{box-shadow:0 6px 18px rgba(10,30,60,.12)}
+
+/* Fotos: runde Ecken, feiner Rand, weicher Schatten */
+.photo,.shot{border-radius:22px;border:1px solid rgba(208,225,249,.22);box-shadow:0 24px 60px rgba(10,30,60,.28)}
+
+/* Start: Hero ausgewogener, kleiner Titel darüber deutlicher */
+#start .two{align-items:center;gap:clamp(32px,6vw,96px)}
+#start .kicker{display:flex;align-items:center;gap:14px;font-size:18px;letter-spacing:.3em;text-transform:uppercase}
+#start .kicker::after{content:"";width:64px;height:2px;background:var(--orange);border-radius:2px}
+#start h1{letter-spacing:-.01em;line-height:1.05}
+.cta{border-radius:999px;padding:6px 24px;font-size:20px}
+
+/* About me: Text größer und näher am Foto */
+#about .two{grid-template-columns:minmax(0,320px) minmax(0,560px);justify-content:center;align-items:center;gap:clamp(32px,6vw,80px)}
+#about .portrait{border-radius:22px;width:100%}
+#about p{font-size:19px;line-height:1.7}
+@media(max-width:800px){#about .two{grid-template-columns:minmax(0,1fr)}}
+
+/* Tools & Skills: alle Icons in einer Reihe */
+#skills .toolrow{max-width:none;gap:22px}
+#skills .toolrow li{width:118px}
+#skills .ico{width:104px;height:104px}
+
+/* Selected Works: Logos in gleich großen Kacheln, Projektname größer */
+.work{grid-template-columns:132px minmax(0,1fr);gap:24px}
+.work img{width:132px;height:132px;aspect-ratio:1;object-fit:contain;padding:14px;box-sizing:border-box;
+  background:rgba(208,225,249,.10);border:1px solid rgba(208,225,249,.16);border-radius:28px}
+.work .pill{display:block;position:relative;padding:20px 64px 20px 32px;font-size:17px;line-height:1.5}
+.work .pill b{font:900 22px/1.3 var(--head);letter-spacing:.02em}
+.work .pill::after{content:"→";position:absolute;right:28px;top:50%;transform:translateY(-50%);color:var(--orange);font-size:24px}
+.works{display:grid;gap:22px}
+@media(max-width:600px){.work{grid-template-columns:84px minmax(0,1fr);gap:14px}.work img{width:84px;height:84px;padding:8px;border-radius:20px}.work .pill{padding:14px 44px 14px 18px}.work .pill::after{right:16px}.work .pill b{font-size:18px}}
+
+/* Seitenzahl als kleine runde Marke */
+.meta{border-radius:999px;padding:3px 14px;font-size:13px;letter-spacing:.12em}
+
+/* Projektseiten und Fußzeile: Text angenehm breit, Fußzeile mittig */
+.sub .proj p{max-width:68ch;font-size:18px;line-height:1.7}
+footer{text-align:center;opacity:.85}
+
+/* ===== Menü: 15 px, gewählte Option 100 % Buchstabenabstand, alle anderen 0 % ===== */
+nav a{font-size:15px;letter-spacing:0}
+nav a.on{letter-spacing:1em;padding-right:calc(22px - 1em)}  /* 1em gleicht den Abstand nach dem letzten Buchstaben aus */
+
+/* ===== About me nach Mikes Skizze: lange Seite zum Scrollen ===== */
+#about{align-content:start;scroll-snap-stop:normal;gap:72px;padding-bottom:96px}
+.ph{position:relative;background:rgba(208,225,249,.10);border:1px solid rgba(208,225,249,.22);border-radius:22px;overflow:hidden;
+linear-gradient(to bottom right,transparent calc(50% - 1px),rgba(208,225,249,.35) 50%,transparent calc(50% + 1px))}
+.panel{background:var(--pill);border:1px solid rgba(208,225,249,.16);border-radius:22px;backdrop-filter:blur(8px);
+  box-shadow:0 8px 24px rgba(10,30,60,.12);padding:clamp(22px,3vw,40px)}
+.panel p{font-size:19px;line-height:1.7;margin:0 0 12px}
+.ab-top{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,51fr);gap:clamp(24px,5vw,60px);align-items:center}
+.ab-top .ph{aspect-ratio:411/383}
+.ab-top .panel{min-height:clamp(260px,32vw,425px);display:grid;align-content:center}
+.ab-mid{display:grid;justify-items:center;gap:44px}
+.ab-mid .ph{width:min(100%,410px);aspect-ratio:411/383}
+.ab-mid .panel.wide{width:min(100%,770px);min-height:160px;box-sizing:border-box;display:grid;align-content:center}
+.ab-cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px)}
+.ab-cards li{display:grid;justify-items:center;gap:36px}
+.stack{position:relative;width:min(100%,160px);isolation:isolate}
+.card{position:relative;z-index:2;aspect-ratio:144/198;background:#D9D9D9;color:#4d648d;display:grid;place-items:center}
+/* zwei leicht gedrehte Blätter hinter der Karte */
+.stack::before,.stack::after{content:"";position:absolute;inset:0;transform-origin:0 0}
+.stack::before{z-index:1;background:var(--tab);transform:translate(8px,6px) rotate(2deg)}
+.stack::after{z-index:0;background:var(--hover);transform:translate(12px,12px) rotate(3.5deg)}
+.ab-cards .ph{width:100%;aspect-ratio:267/249}
+@media(max-width:800px){.ab-top{grid-template-columns:minmax(0,1fr)}.ab-cards{grid-template-columns:minmax(0,1fr)}.ab-cards .ph{width:min(100%,320px)}}
+
+/* Overview: nur die 3 Hauptseiten, mit Seitenbereich von–bis */
+.pills a .pg{margin-left:auto;font-size:15px;color:var(--orange);letter-spacing:.08em;white-space:nowrap}
+.pills a{min-height:80px}
+
+
+/* ================================================================
+   v3: Look nach Mikes Vorlage (dunkel, blau-oranger Lichtverlauf)
+   Neue Farben – hier an EINER Stelle änderbar
+   ================================================================ */
+:root{
+  --black:#02070A;    /* Midnight Black: Grundfarbe */
+  --blue:#0297DE;     /* Electric Blue: Licht oben */
+  --orange:#FC734D;   /* Cantaloupe Orange: Akzent, Rahmen der aktiven Option, Licht unten */
+  --hover:#002941;    /* Mikes Hover-Farbe für Menü und Logo */
+  --ink:#E6EEF7;      /* Text */
+  --tab:rgba(255,255,255,.07);
+  --pill:rgba(255,255,255,.06);
+  --head-bg:rgba(2,7,10,.55);
+  --line:rgba(255,255,255,.14);
+  --serif: 'Cinzel', serif;
+}
+html{background:var(--black)}
+body{text-shadow:none;background:transparent}
+/* Hintergrund: schwarz, blaues Licht von oben, oranges von unten, feine senkrechte Streifen */
+body::before{background:
+  repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 6px),
+  radial-gradient(38% 60% at 50% 0%,rgba(2,151,222,.95),rgba(2,151,222,.35) 55%,transparent 80%),
+  radial-gradient(30% 38% at 50% 104%,#FFD2B8 0%,var(--orange) 30%,rgba(252,115,77,.45) 60%,transparent 85%),
+  radial-gradient(85% 75% at 50% 112%,rgba(2,151,222,.75),rgba(2,151,222,.25) 55%,transparent 80%),
+  linear-gradient(90deg,var(--black),transparent 22%,transparent 78%,var(--black)),
+  var(--black)}
+/* Projektlogos auf heller Kachel, damit dunkle Logos lesbar bleiben */
+.work img{background:rgba(230,238,247,.92)}
+
+/* Menüleiste: dunkles Glas, Mikes Hover und gesperrte aktive Option bleiben */
+.bar{background:var(--head-bg);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logo{color:var(--ink)}
+nav a{color:var(--ink)}
+nav a.on{color:var(--orange);border-color:var(--orange)}
+nav a:hover,.logo:hover{background:var(--hover)}
+
+/* Titel: große Serifenschrift statt farbiger Tab */
+.tab{background:none;box-shadow:none;padding:0;color:var(--ink);font:400 clamp(40px,5.5vw,72px)/1.05 var(--serif);letter-spacing:-.01em}
+.sub .proj .h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.4vw,44px);color:var(--ink)}
+.meta{background:var(--pill);border:1px solid var(--line);color:var(--ink)}
+footer{color:var(--ink);opacity:.6}
+
+/* Glas-Flächen */
+.pills a,.work .pill,.ico,.copts a,.panel,.pager a,.cta{background:var(--pill);border:1px solid var(--line);backdrop-filter:blur(12px)}
+.pills a:hover,.work:hover .pill,.copts a:hover,.pager a:hover,.cta:hover,.toolrow li:hover .ico{background:var(--hover)}
+.pills a::after,.work .pill::after,.pills a .pg,.work .pill b,.copts span{color:var(--orange)}
+.work .pill b{font:400 26px/1.2 var(--serif);letter-spacing:0}
+.work img{background:rgba(255,255,255,.06);border-color:var(--line)}
+.photo,.shot,.ph{border-color:var(--line)}
+
+/* ===== Start: zentriert wie in der Vorlage ===== */
+.hero{display:grid;grid-template-columns:1fr minmax(0,760px) 1fr;grid-template-rows:auto auto auto;align-content:center;
+  justify-items:center;gap:28px 24px;text-align:center;padding-bottom:0;overflow:hidden}
+.hero-head{grid-column:2;grid-row:1}
+#start.hero .kicker{display:inline-flex;align-items:center;gap:10px;margin:0 0 18px;font-size:14px;letter-spacing:.25em;text-transform:uppercase;color:var(--ink);opacity:.8}
+#start.hero .kicker::after{display:none}
+#start.hero .kicker::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--orange)}
+#start.hero h1{font:400 clamp(52px,8.5vw,112px)/1 var(--serif);color:var(--ink);letter-spacing:-.02em;margin:0}
+.hero h1 em{font-style:italic}
+.hero .lead{max-width:46ch;margin:22px auto 0;font-size:16px;line-height:1.7;opacity:.85}
+.stats{list-style:none;margin:0;padding:0;display:grid;gap:26px;grid-row:1/3;align-self:center}
+.stats-l{grid-column:1;justify-self:start;text-align:left}
+.stats-r{grid-column:3;justify-self:end;text-align:right}
+.stats b{display:block;font:400 clamp(30px,3vw,42px)/1 var(--serif)}
+.stats span{font-size:13px;opacity:.7}
+/* runder Glas-Button mit orangem Leuchten */
+.orb{grid-column:2;grid-row:2;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#fff;
+  font-size:15px;letter-spacing:.08em;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.28),rgba(252,115,77,.35) 60%,rgba(252,115,77,.15));
+  border:1px solid rgba(255,255,255,.45);box-shadow:0 0 0 10px rgba(255,255,255,.06),0 0 60px rgba(252,115,77,.75);backdrop-filter:blur(10px);
+  transition:transform .15s,background .15s}
+.orb:hover{transform:scale(1.08);background:var(--hover)}
+/* drei Projekt-Karten am unteren Rand, angeschnitten */
+.peek{grid-column:1/-1;grid-row:3;list-style:none;margin:24px 0 0;padding:0;width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,3vw,40px);align-self:end}
+.peek li:nth-child(2){transform:translateY(-10px)}
+.peek a{display:grid;gap:10px;text-decoration:none;text-align:left}
+.peek span{font-size:13px;display:flex;align-items:center;gap:8px}
+.peek span::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--ink)}
+.peek img{width:100%;height:clamp(120px,18vh,190px);object-fit:cover;object-position:top;border-radius:22px 22px 0 0;
+  border:6px solid rgba(255,255,255,.14);border-bottom:0;transition:transform .15s}
+.peek a:hover img{transform:translateY(-6px)}
+@media(max-width:800px){
+  .hero{grid-template-columns:1fr 1fr}
+  .hero-head,.orb{grid-column:1/-1}.hero-head{grid-row:1}.orb{grid-row:3}
+  .stats{grid-row:2}.stats-l{grid-column:1}.stats-r{grid-column:2}
+  .peek{grid-row:4;grid-template-columns:minmax(0,1fr)}.peek li:nth-child(n+2){display:none}
+}
+@media(prefers-reduced-motion:reduce){.orb:hover,.peek a:hover img{transform:none}}
+
+/* Startseite unten: Platzhalter oder eigene Bilder, ohne Link */
+.peek li{display:grid;gap:10px;text-align:left}
+.peek .ph,.peek img{width:100%;height:clamp(120px,18vh,190px);border-radius:22px 22px 0 0;border:6px solid rgba(255,255,255,.14);border-bottom:0}
+.peek .ph{background-color:rgba(255,255,255,.06)}
+
+/* About me Seite 2: großes Textfeld mittig, darunter zwei Kärtchen mittig */
+#about{align-content:center}
+#about-more{justify-items:center;align-content:center;gap:56px}
+.panel.big{width:min(100%,900px);min-height:220px;display:grid;place-items:center;text-align:center}
+.panel.big p{font:400 clamp(22px,2.6vw,32px)/1.4 var(--serif);margin:0;max-width:34ch}
+.ab-cards.two-cards{grid-template-columns:repeat(2,minmax(0,340px));justify-content:center;width:100%}
+.ab-cards a{display:grid;justify-items:center;gap:36px;width:100%;text-decoration:none;color:inherit;transition:transform .15s}
+.ab-cards a:hover{transform:scale(1.03)}
+@media(max-width:800px){.ab-cards.two-cards{grid-template-columns:minmax(0,340px)}}
+@media(prefers-reduced-motion:reduce){.ab-cards a:hover{transform:none}}
+/* Seite 2 passt auf einen Bildschirm */
+#about-more{gap:36px}
+.panel.big{min-height:150px}
+.two-cards a{gap:22px}
+.two-cards .stack{width:min(100%,120px)}
+.two-cards .ph{width:min(100%,260px)}
+/* Textfelder unter den zwei Kärtchen: wachsen mit dem Text mit */
+.ab-cards.two-cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),420px))}
+.two-cards .ph{width:100%;aspect-ratio:auto;padding:22px;background-image:none}
+.two-cards a{grid-template-rows:auto 1fr}
+#about-more{padding-bottom:96px}
+/* Kärtchen: Bild füllt alles, Titel liegt ohne grauen Kasten darüber */
+.two-cards .card{background:transparent;overflow:hidden}
+.two-cards .card img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover}
+.two-cards .card .note{position:relative;top:8px;z-index:1;align-self:start;color:#fff;opacity:1;text-shadow:0 1px 6px #000}
+/* Großansicht beim Antippen */
+.two-cards .stack{cursor:zoom-in}
+.bigpic{border:0;padding:0;background:none;max-width:none;max-height:none;margin:auto;cursor:zoom-out}
+.bigpic img{display:block;width:auto;height:auto;max-width:94vw;max-height:90vh;border-radius:14px}
+.bigpic::backdrop{background:rgba(2,7,10,.88)}
+/* Zweite Seite im Projekt: mehr Abstand oben */
+.sub section.proj + section.proj{padding-top:200px}
